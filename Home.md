@@ -1,4 +1,3 @@
-# Subnautica Terraforming Mod
 Terraforming Ability mod for Subnautica and it's expansion Below Zero - underwater survival experiences.
 
 **[Download for Subnautica v1.4.4](https://github.com/repkins/subnautica-terraforming-mod/releases/download/v1.4.4/Terraforming_v144.zip)**
