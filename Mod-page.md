@@ -32,11 +32,25 @@ There is new section added in **"Mods" tab** of **in-game options** which allows
 Remove this mod folder in QMods folder. Optionally delete "CompiledOctreesCache" folder in your save folders if they are created.
 
 ## Known issues:
-1. Terraforming is not immediate[^immediate].
-2. Terrain still overlaps at moonpool connectors, or does not adjusts at all [^overlaps] _(SN1 only)_.
-3. Player on surface falls-through terrain when trying to terraform. Same with other physics objects [^falls] _(SN1 only)_.
-4. Game freezes while doing large terrain edit at a time with terraformer tool or "dig #" console command[^freezes].
-5. Sometimes after terrain modifications it leaves "invisible" ground/wall, preventing further edits[^invisible].
+1. Terraforming is not immediate. 
+
+    _Please be noticed, that as how new world streaming now works terrain modification is not immediate like was is very older versions of SN1 game. It's not immediate because after terrain modification it needs to rebuild meshes from save files first to render them in the game, which is CPU intensive task, causing the game to "freeze" otherwise. To prevent that freezing it uses new terrain streamers to allow rebuild in their worker threads instead, which does not impact main thread where game "renders". For convenience mod shows message which indicates, that meshes rebuilding is in progress and it hides once new terrain meshes is finally visible in the game. There is still some other potential freezing could occur but that's usually noticeable when doing large terrain edits._
+
+2. Terrain still overlaps at moonpool connectors, or does not adjusts at all _(SN1 only)_.
+
+    _It uses bounding boxes previously added by devs to base modules yet for some modules (such as moonpool) have missing them. Try to construct corridor first to "dig" deeper, then try again constructing moonpool. It must pass moonpool connector area, where bounding boxes actually are missing._
+
+3. Player on surface falls-through terrain when trying to terraform. Same with other physics objects _(SN1 only)_.
+
+    _For some reason game does not detect collisions after rebuilding terrain meshes. Jumping right before finishing rebuilding meshes could help to avoid that._
+
+4. Game freezes while doing large terrain edit at a time with terraformer tool or "dig #" console command.
+
+    _That normal for a pre-build phase for save files which unfortunately does not have multithreading implemented by game devs (because obvious reasons). Try to do small terrain edits if you are not okay with freezing._
+
+5. Sometimes after terrain modifications it leaves "invisible" ground/wall, preventing further edits.
+
+    _That happens when new terrain edits is issued while meshes building of previous terrain edits is in progress (should be rebuilding message visible). That was already prevented in repulsion cannon and terraformer but not "dig #" command. While meshes rebuilding is in progress terrain edits caused by repulsion cannon is being discarded and terraformer functionality is blocked until meshes rebuilding is finished (rebuilding message is not visible anymore). Try to save/reload a game._
 
 ## Questions? Problems?
 For problems and other technical issues not stated there please ask in **Official Subnautica Modding** discord server.
@@ -48,13 +62,3 @@ There is a possibility I could missed something so I advise to **create a backup
 ### Other releases:
 - [Subnautica](https://www.nexusmods.com/subnautica/mods/504?tab=files)
 - [Below Zero](https://www.nexusmods.com/subnauticabelowzero/mods/128?tab=files)
-
-[^immediate]: Please be noticed, that as how new world streaming now works terrain modification is not immediate like was is very older versions of SN1 game. It's not immediate because after terrain modification it needs to rebuild meshes from save files first to render them in the game, which is CPU intensive task, causing the game to "freeze" otherwise. To prevent that freezing it uses new terrain streamers to allow rebuild in their worker threads instead, which does not impact main thread where game "renders". For convenience mod shows message which indicates, that meshes rebuilding is in progress and it hides once new terrain meshes is finally visible in the game. There is still some other potential freezing could occur but that's usually noticeable when doing large terrain edits.
-
-[^overlaps]: It uses bounding boxes previously added by devs to base modules yet for some modules (such as moonpool) have missing them. Try to construct corridor first to "dig" deeper, then try again constructing moonpool. It must pass moonpool connector area, where bounding boxes actually are missing.
-
-[^falls]: For some reason game does not detect collisions after rebuilding terrain meshes. Jumping right before finishing rebuilding meshes could help to avoid that.
-
-[^freezes]: That normal for a pre-build phase for save files which unfortunately does not have multithreading implemented by game devs (because obvious reasons). Try to do small terrain edits if you are not okay with freezing.
-
-[^invisible]: That happens when new terrain edits is issued while meshes building of previous terrain edits is in progress (should be rebuilding message visible). That was already prevented in repulsion cannon and terraformer but not "dig #" command. While meshes rebuilding is in progress terrain edits caused by repulsion cannon is being discarded and terraformer functionality is blocked until meshes rebuilding is finished (rebuilding message is not visible anymore). Try to save/reload a game.
