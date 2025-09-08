@@ -1,8 +1,8 @@
 Terraforming Ability mod for Subnautica and it's expansion Below Zero - underwater survival experiences.
 
-**[Download for Subnautica v1.4.4](https://github.com/repkins/subnautica-terraforming-mod/releases/download/v1.4.4/Terraforming_v144.zip)**
+**[Download for Subnautica v1.4.5](https://github.com/repkins/subnautica-terraforming-mod/releases/download/v1.4.5/Terraforming_v145.zip)**
 
-**[Download for Below Zero v1.4.4.1](https://github.com/repkins/subnautica-terraforming-mod/releases/download/v1.4.4.1/TerraformingBZ_v1441.zip)**
+**[Download for Below Zero v1.4.5](https://github.com/repkins/subnautica-terraforming-mod/releases/download/v1.4.5/TerraformingBZ_v145.zip)**
 
 ## Features:
 - **Saves/loads** modified terrain to/from saves. Saves only those terrain areas which was modified, reducing save size bloating, into new "CompiledOctreesCache" folder in your save folders.
